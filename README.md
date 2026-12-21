@@ -65,7 +65,7 @@ curl -s http://localhost:5101/api/v1/users/me -H "Authorization: Bearer $TOKEN"
 
 ## Stack
 
-.NET 10 · Minimal API · MediatR 12 · FluentValidation · EF Core 10 + PostgreSQL · MassTransit 8 + RabbitMQ (EF Core Outbox/Inbox) · JWT · Serilog · OpenAPI + Scalar · xUnit.
+.NET 10 · Minimal API · MediatR 12 · FluentValidation · EF Core 10 + PostgreSQL · MassTransit 8 + RabbitMQ (EF Core Outbox/Inbox) · JWT · Serilog · prometheus-net · OpenAPI + Scalar · xUnit.
 
 ## Arquitetura
 
@@ -123,6 +123,7 @@ dotnet run --project src/Fcg.Users.WebApi
 - API: http://localhost:5101
 - Documentacao (Scalar): http://localhost:5101/scalar/v1
 - Health: `/health/live` e `/health/ready`
+- Metricas (Prometheus): `/metrics` - latencia (`http_request_duration_seconds`) e contagem por status code (`http_requests_received_total`)
 
 Migrations (as pendentes sao aplicadas no startup quando `Database__ApplyMigrationsOnStartup=true`):
 
